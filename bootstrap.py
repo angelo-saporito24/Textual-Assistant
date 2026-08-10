@@ -20,6 +20,18 @@ the reader can project passages.
 Steps are idempotent — anything already present is skipped — so this is safe to
 re-run and safe to interrupt, which matters for the two-hour alignment step.
 """
+
+# Windows consoles default to cp1252, which raises UnicodeEncodeError the moment
+# this script prints a Greek lemma.  Force UTF-8 on stdout/stderr rather than
+# relying on the caller to set PYTHONUTF8.
+import sys as _sys
+for _s in (_sys.stdout, _sys.stderr):
+    try:
+        if (getattr(_s, "encoding", "") or "").lower().replace("-", "") != "utf8":
+            _s.reconfigure(encoding="utf-8")
+    except Exception:
+        pass
+
 import os
 import sys
 import glob

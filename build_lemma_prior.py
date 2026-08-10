@@ -34,6 +34,18 @@ Gold sources are AGDT 2.1 (CC BY-SA 3.0) and the Gorman trees (CC BY-NC-SA 4.0);
 the derived table is a frequency count, but keep the NC provenance in mind if you
 ever redistribute.
 """
+
+# Windows consoles default to cp1252, which raises UnicodeEncodeError the moment
+# this script prints a Greek lemma.  Force UTF-8 on stdout/stderr rather than
+# relying on the caller to set PYTHONUTF8.
+import sys as _sys
+for _s in (_sys.stdout, _sys.stderr):
+    try:
+        if (getattr(_s, "encoding", "") or "").lower().replace("-", "") != "utf8":
+            _s.reconfigure(encoding="utf-8")
+    except Exception:
+        pass
+
 import os
 import re
 import sys

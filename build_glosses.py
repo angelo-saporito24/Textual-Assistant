@@ -40,7 +40,8 @@ def gloss_words(body):
 
 def main():
     glosses = defaultdict(set)
-    log = open("/tmp/gloss_build.log", "w")
+    import tempfile as _tf
+    log = open(os.path.join(_tf.gettempdir(), "gloss_build.log"), "w")
     def say(m):
         log.write(m + "\n"); log.flush()
     say("starting gloss build")
