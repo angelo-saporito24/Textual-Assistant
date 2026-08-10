@@ -1,0 +1,21 @@
+{
+  "_README": "The actual K=15 topics learned by the paper's baseline LDA (phi_baseline), extracted verbatim from the notebook output. Labels follow the paper's Table 2. These are surfaced in the reader as static reference so the topic vocabulary is visible even before the trained model (lda_model.pkl) is serialized in. When the model IS present, /analyze/passage projects live passages into this same 15-topic space.",
+  "K": 15,
+  "topics": [
+    {"id": 0,  "label": "Mimesis/Poetics",         "words": ["ἀδικέω","τραγῳδία","μῦθος","μίμησις","ἀνδρεῖος","λέξις","πρᾶξις","ἑκών","φοβερός","κωμῳδία"]},
+    {"id": 1,  "label": "Cosmology/Vision",         "words": ["ὄψις","ἀπεργάζομαι","γεννάω","ἐντός","κύκλος","τοιόσδε","πρόσθεν","κεφαλή","περίοδος","ἀλήθεια"]},
+    {"id": 2,  "label": "Health/Form",              "words": ["ἰδέα","φρόνησις","ἰατρικός","εἶδος","ὑγίεια","ὑγιεινός","γένεσις","νοέω","οἰκία","παράδειγμα"]},
+    {"id": 3,  "label": "Division/Classification",  "words": ["γένος","εἶδος","διαφορά","ζῷον","μετέχω","διαιρέω","ἄρσην","τέμνω","θῆλυς","διάφορος"]},
+    {"id": 4,  "label": "Dialectic/Falsehood",      "words": ["ψεῦδος","ψευδής","ἄπειρος","ἄνοος","ψεύδω","ἐπαινέω","δισσός","κάθημαι","περαίνω"]},
+    {"id": 5,  "label": "Pleasure/Friendship",      "words": ["ἡδονή","φίλος","λύπη","φίλιος","χαίρω","βίος","εὐδαίμων","φιλέω","ζάω","διό"]},
+    {"id": 6,  "label": "Eros/Rhetoric",            "words": ["ἔρως","ἐραστής","χαρίζομαι","θεάομαι","ἀποκρίνω","ἐρωτικός","ἑταῖρος","παιδικός"]},
+    {"id": 7,  "label": "Metaphysics/Ontology",     "words": ["οὐσία","ἀριθμός","ἐνδέχομαι","κινέω","κίνησις","αἰσθητός","λευκός","στοιχεῖον","εἶδος","φανερός"]},
+    {"id": 8,  "label": "Law/Character",            "words": ["νόμος","φύλαξ","ἐπιεικής","αἰσχρός","ἦθος","ἁμαρτάνω","τιμάω","πείθω","ἐπαινέω","φιλόσοφος"]},
+    {"id": 9,  "label": "Justice/Virtue",           "words": ["δικαιοσύνη","ἀδικία","τέλος","πρᾶξις","ἀρετή","ἕξις","τέλειος","ὠφέλιμος","σοφία","ἀνδρεία"]},
+    {"id": 10, "label": "Soul/Death",               "words": ["σῶμα","ζάω","ἀποθνήσκω","ἀθάνατος","ἡγέομαι","βίος","φίλος","κτάομαι","ἐπιθυμέω","θάνατος"]},
+    {"id": 11, "label": "Teaching/Inquiry",         "words": ["ἡγέομαι","πείθω","γράφω","πρέπω","διδάσκω","νομίζω","μιμέομαι","ἀποκρίνω","ὅπη"]},
+    {"id": 12, "label": "Form/Beauty",              "words": ["κάλλος","σφαῖρα","κύκλος","ἀνάλογος","πληρόω","χρῶμα","εἶδος","οὐσία","χαλκεύς","ῥέω"]},
+    {"id": 13, "label": "Music/Mathematics",        "words": ["ἁρμονία","δεύτερος","εἶδος","τρίτος","μάθημα","γένος","μετέχω","δοξάζω","εἰκών","τέταρτος"]},
+    {"id": 14, "label": "Elements/Cosmogony",       "words": ["σῶμα","πῦρ","γαῖα","ὕδωρ","γένεσις","κίνησις","συνίστημι","ζῷον","γένος","οὐρανός"]}
+  ]
+}

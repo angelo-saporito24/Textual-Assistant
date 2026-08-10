@@ -1,0 +1,39 @@
+# ---------------------------------------------------------------------------
+# What is NOT committed, and why.
+#
+# The rule: commit what cannot be regenerated, ignore what can.  206 MB of the
+# 226 MB data directory is parsed work texts that build_texts.py rebuilds from
+# Perseus in about ten minutes, so committing them would be storing cache.
+# ---------------------------------------------------------------------------
+
+# Parsed work texts — build_texts.py, ~10 min for the whole registry (206 MB)
+data/*.json
+!data/lemma_cache.json
+!data/lemma_gold.json
+!data/lemma_prior.json
+!data/lemma_prior_verse.json
+!data/topics.json
+!data/dtm_meta.json
+!data/demo_lemma_cache.json
+
+# SPhilBerta passage index — build_corpus_embeddings.py, needs torch (13 MB)
+data/corpus_emb/
+
+# Serialized LDA — serialize_model.py refits it deterministically (seed 42)
+# from dtm_baseline.npy in seconds, so the pickle is disposable.  Keeping it out
+# also avoids the sklearn-version unpickling warnings across machines.
+data/model/
+
+# Gold treebanks — fetched by bootstrap.py.  Deliberately NOT committed: the
+# Gorman trees are CC BY-NC-SA and redistributing them would push that licence
+# onto this repository.
+gold/
+
+# Scratch
+tei_cache/
+audit/
+reports/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store

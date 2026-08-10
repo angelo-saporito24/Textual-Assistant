@@ -1,0 +1,17 @@
+# Reader backend
+fastapi>=0.110
+uvicorn[standard]>=0.27
+
+# Pipeline
+numpy>=1.24
+scikit-learn>=1.3          # frozen LDA (K=15, seed 42) — see serialize_model.py
+
+# Embedding alignment + semantic retrieval (build_alignment.py,
+# build_corpus_embeddings.py).  Optional: everything else runs without them.
+sentence-transformers>=2.2
+torch>=2.0
+
+# Nothing else is required.  validate_gold.py, build_lemma_prior.py,
+# build_gold_cache.py, clausula_rhythm.py, measure_disambiguation.py,
+# review_flips.py and healthcheck.py are stdlib-only by design, so the
+# validation and analysis layers work on a machine without torch.
