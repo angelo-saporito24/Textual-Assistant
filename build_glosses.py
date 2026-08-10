@@ -6,12 +6,13 @@ LSJ; CC BY-NC-SA).  For each LSJ entry we take the headword (Unicode, matches
 Morpheus lemmas) and the words inside <tr> translation tags, stopword-filtered.
 This map lets the reader align a Greek word to its English counterpart by lemma.
 """
-import re, json, sys, urllib.request
+import os, re, json, sys, tempfile, urllib.request
 from pathlib import Path
 from collections import defaultdict
 
 BASE = "https://raw.githubusercontent.com/gcelano/LSJ_GreekUnicode/master/grc.lsj.perseus-eng{}.xml"
-OUT = Path(sys.argv[1] if len(sys.argv) > 1 else "/home/claude/greek-reader/data/glosses.json")
+OUT = Path(sys.argv[1] if len(sys.argv) > 1
+           else Path(__file__).resolve().parent / "data" / "glosses.json")
 
 STOP = set("""a an the of to and or but in on at by for with as that this these those it its
 he she they them his her their we us you your i me my one be is are was were been being am
@@ -40,8 +41,7 @@ def gloss_words(body):
 
 def main():
     glosses = defaultdict(set)
-    import tempfile as _tf
-    log = open(os.path.join(_tf.gettempdir(), "gloss_build.log"), "w")
+    log = open(os.path.join(tempfile.gettempdir(), "gloss_build.log"), "w")
     def say(m):
         log.write(m + "\n"); log.flush()
     say("starting gloss build")
